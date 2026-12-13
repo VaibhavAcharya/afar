@@ -66,6 +66,13 @@ cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
 
+Test against Linux containers with Docker. This runs the tests on Linux, then real ssh logins, a slow and lossy link, a network drop, a client IP change and a server behind NAT:
+
+```sh
+tests/containers/run.sh              # all scenarios
+tests/containers/run.sh slow roam    # some of them
+```
+
 Try a session on one machine without ssh:
 
 ```sh

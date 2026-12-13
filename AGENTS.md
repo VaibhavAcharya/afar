@@ -16,6 +16,7 @@ Read [README.md](README.md) first. It says what afar is, how the protocol works,
 | `src/client.rs` | Local terminal and reconnect loop |
 | `src/escape.rs` | The `Ctrl-^` key |
 | `tests/session.rs` | End-to-end tests against a server on localhost |
+| `tests/containers/` | Scenarios against Linux containers with real ssh and `tc netem`, run with `run.sh` |
 
 ## Rules
 

@@ -129,7 +129,7 @@ pub fn launch(destination: &str, ssh_command: &str, server_command: &str) -> Res
         .arg(destination)
         .arg("--")
         .arg(server_command)
-        .stdin(Stdio::inherit())
+        .stdin(Stdio::null())
         .stderr(Stdio::inherit())
         .output()
         .with_context(|| format!("cannot run {program}"))?;

@@ -1,0 +1,52 @@
+name: afar-test
+
+x-afar: &afar
+  build:
+    context: ../..
+    dockerfile: tests/containers/Dockerfile
+  image: afar-test
+
+services:
+  server:
+    <<: *afar
+    command: ["/usr/sbin/sshd", "-D", "-e"]
+    cap_add: [NET_ADMIN]
+    networks:
+      front:
+        ipv4_address: 10.89.1.10
+      back:
+        ipv4_address: 10.89.2.10
+
+  gateway:
+    <<: *afar
+    command:
+      - sh
+      - -c
+      - |
+        socat TCP4-LISTEN:22,fork,reuseaddr TCP4:10.89.2.10:22 &
+        exec socat UDP4-LISTEN:60001,fork,reuseaddr UDP4:10.89.2.10:60001
+    networks:
+      front:
+        ipv4_address: 10.89.1.30
+      back:
+        ipv4_address: 10.89.2.30
+
+  client:
+    <<: *afar
+    command: ["sleep", "infinity"]
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv4.conf.all.promote_secondaries: 1
+    networks:
+      front:
+        ipv4_address: 10.89.1.20
+
+networks:
+  front:
+    ipam:
+      config:
+        - subnet: 10.89.1.0/24
+  back:
+    ipam:
+      config:
+        - subnet: 10.89.2.0/24

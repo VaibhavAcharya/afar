@@ -1,6 +1,6 @@
 # afar
 
-A remote shell like mosh, written in Rust. It logs in with ssh and then runs the session over QUIC. The server sends the terminal screen to the client. Read `README.md` first.
+Read [README.md](README.md) first. It says what afar is, how the protocol works, what is not built yet, and which checks to run.
 
 ## Layout
 
@@ -23,11 +23,3 @@ A remote shell like mosh, written in Rust. It logs in with ssh and then runs the
 - Only `src/terminal.rs` calls the terminal emulator, so the emulator can be replaced.
 - A protocol change that old clients or servers cannot read needs a new ALPN value. It is `afar/1` now.
 - The server forks in `detach_from_parent`. Do not start a thread before that call.
-
-## Checks
-
-```sh
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-```

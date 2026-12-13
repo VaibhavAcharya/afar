@@ -1,0 +1,21 @@
+[package]
+name = "afar"
+version = "0.1.0"
+edition = "2024"
+description = "A remote shell for networks that drop, a successor to mosh"
+license = "MIT"
+repository = "https://github.com/VaibhavAcharya/afar"
+
+[dependencies]
+anyhow = "1.0.105"
+aws-lc-rs = "1.20.0"
+clap = { version = "4.6.10", features = ["derive"] }
+crossterm = "0.29.0"
+hex = "0.4.3"
+libc = "0.2.191"
+portable-pty = "0.9.0"
+quinn = { version = "0.11.12", default-features = false, features = ["runtime-tokio", "rustls-aws-lc-rs"] }
+rcgen = { version = "0.14.12", default-features = false, features = ["aws_lc_rs"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal", "io-util"] }
+vt100 = "0.18.1"

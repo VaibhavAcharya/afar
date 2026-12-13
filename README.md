@@ -4,7 +4,7 @@ afar is a remote shell that keeps your session when the network drops. It is mea
 
 `afar` logs in with ssh and then moves the session to QUIC. The server keeps the terminal screen in memory and sends only the rows that changed. On a slow link it skips old frames and sends the newest screen. When the network drops or the laptop sleeps, the client reconnects to the same session.
 
-Status: early. The tests pass on macOS, against a server on localhost. I have not tested Linux or a connection between two machines.
+Status: in active development.
 
 ## Install
 
